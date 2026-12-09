@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17302F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NOOR CRM">
+<meta name="robots" content="noindex">
+<title>NOOR · Журнал заселений (демо)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2317302F'/%3E%3Crect x='11' y='11' width='18' height='18' fill='none' stroke='%23EDE5D6' stroke-width='2'/%3E%3Crect x='11' y='11' width='18' height='18' fill='none' stroke='%23EDE5D6' stroke-width='2' transform='rotate(45 20 20)'/%3E%3Ccircle cx='20' cy='20' r='3.6' fill='%23B9893F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#17302F;--cream:#EDE5D6;--bg:#F7F3EA;--ink:#2B3836;--gold:#B9893F;--gold-l:#D9B77A;--gold-d:#8A6428;--line:#E2DACB;--muted:#5C6663;--soft:#F1ECE1;--E:cubic-bezier(0.22,1,0.36,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--deep);color:var(--cream)}
+input,button{font:inherit}
+button{touch-action:manipulation;cursor:pointer;border:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.serif{font-family:'Forum',serif;font-weight:400}
+.kicker{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.24em}
+.app{min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+
+header{background:var(--deep);color:var(--cream);padding:max(20px,env(safe-area-inset-top)) 20px 0}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:'Marcellus',serif;font-weight:400;font-size:18px;letter-spacing:.14em}
+.clock{font-size:32px;line-height:1;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.title{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.title .kicker{color:var(--gold-l)}
+h1{margin:0;font-size:36px;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;box-shadow:inset 0 1px 0 rgba(237,229,214,.2)}
+.stat{display:flex;flex-direction:column;gap:2px;padding:16px 0 20px;min-width:0}
+.stat+.stat{padding-left:14px;box-shadow:inset 1px 0 0 rgba(237,229,214,.2)}
+.stat .n{font-size:36px;line-height:40px}
+.stat .l{font-size:13px;line-height:16px;color:#AEB9B5}
+
+.tabsbar{position:sticky;top:0;z-index:10;background:rgba(247,243,234,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:12px 16px;box-shadow:0 1px 0 var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#ECE5D8}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:10px;font-size:15px;font-weight:600;white-space:nowrap;background:transparent;color:var(--muted);transition:background-color .3s var(--E),color .3s var(--E)}
+.tab .c{min-width:20px;padding:0 6px;border-radius:999px;font-size:12px;line-height:20px;background:rgba(23,48,47,.08);color:var(--muted)}
+.tab[aria-selected=true]{background:#fff;color:var(--deep);box-shadow:0 1px 3px rgba(23,48,47,.14)}
+.tab[aria-selected=true] .c{background:var(--deep);color:var(--cream)}
+
+main{flex:1;width:100%;max-width:592px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:16px;display:flex;flex-direction:column;gap:16px;animation:fade .4s var(--E) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:flex-start;gap:8px}
+.who{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.name{font-size:24px;line-height:28px;color:var(--deep);overflow-wrap:anywhere}
+.pill{align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:13px;line-height:18px;font-weight:600}
+.p-wait{background:var(--cream);color:var(--deep)}
+.p-in{background:var(--deep);color:#fff}
+.p-live{background:#DDE8E4;color:var(--deep)}
+.p-out{background:#F6EBD6;color:#6E4E1C}
+.p-done{background:var(--soft);color:var(--muted)}
+.x{flex:none;width:44px;height:44px;margin:-6px -6px 0 0;border-radius:999px;background:transparent;color:var(--muted);font-size:22px;line-height:1}
+.x:active{background:var(--soft)}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;border-radius:14px;background:var(--bg)}
+.t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.t+.t{padding-left:12px;box-shadow:inset 1px 0 0 var(--line)}
+.t .k{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+.t .h{font-size:30px;line-height:34px;color:var(--deep);font-variant-numeric:tabular-nums}
+.t .d{font-size:14px;line-height:20px}
+.t .f{font-size:13px;line-height:18px;font-weight:600;color:var(--gold-d)}
+.act{height:56px;border-radius:14px;font-size:17px;font-weight:600;transition:transform .3s var(--E)}
+.act:active,.cta:active,.submit:active{transform:scale(.98)}
+.act-in{background:var(--deep);color:var(--cream)}
+.act-out{background:var(--cream);color:var(--deep);box-shadow:inset 0 0 0 1px #C9B99A}
+.confirm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.confirm button{height:52px;border-radius:12px;font-size:16px;font-weight:600}
+.del{background:#A1382C;color:#fff}
+.cancel{background:var(--soft);color:var(--deep)}
+.empty{padding:56px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.empty p{margin:0;font-size:24px;line-height:30px;color:var(--deep)}
+.empty span{font-size:15px;line-height:22px;color:var(--muted)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(247,243,234,0))}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;height:60px;margin:0 auto;border-radius:16px;background:var(--deep);color:var(--cream);font-size:17px;font-weight:600;box-shadow:0 8px 24px rgba(23,48,47,.24);transition:transform .3s var(--E)}
+.cta i{font-style:normal;font-size:24px;line-height:1;color:var(--gold-l)}
+
+.toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:20;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:var(--cream);box-shadow:0 12px 32px rgba(13,27,26,.28);animation:fade .3s var(--E) both}
+.toast[hidden]{display:none}
+.toast span{flex:1;min-width:0;font-size:15px;line-height:20px}
+.toast button{flex:none;height:44px;padding:0 14px;border-radius:10px;background:transparent;color:var(--gold-l);font-size:15px;font-weight:700}
+
+.dim{position:fixed;inset:0;z-index:30;background:rgba(13,27,26,.48);opacity:0;pointer-events:none;transition:opacity .4s var(--E)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:92vh;overflow-y:auto;padding:12px 20px calc(20px + env(safe-area-inset-bottom));background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -16px 48px rgba(13,27,26,.2);transform:translateY(105%);visibility:hidden;transition:transform .5s var(--E),visibility 0s linear .5s}
+.open .dim{opacity:1;pointer-events:auto}
+.open .sheet{transform:none;visibility:visible;transition:transform .5s var(--E),visibility 0s}
+form{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.grab{align-self:center;width:40px;height:4px;border-radius:2px;background:#D6CDBC}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shead h2{margin:0;font-size:30px;line-height:34px;color:var(--deep)}
+.close{flex:none;width:44px;height:44px;border-radius:999px;background:var(--soft);color:var(--deep);font-size:22px;line-height:1}
+label,legend{font-size:14px;line-height:20px;font-weight:600;color:var(--deep)}
+label{display:flex;flex-direction:column;gap:8px}
+fieldset{margin:0;padding:0;border:none}
+legend{padding:0;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}
+input{width:100%;min-width:0;height:52px;padding:0 14px;border:none;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--deep);font-size:16px;font-weight:500}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:52px}
+input::-webkit-date-and-time-value{text-align:left}
+.err{margin:0;font-size:14px;line-height:20px;font-weight:600;color:#A1382C}
+.err:empty{display:none}
+.submit{height:60px;border-radius:16px;background:var(--deep);color:var(--cream);font-size:17px;font-weight:600;transition:transform .3s var(--E)}
+.unpaid{display:none;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0 18px;margin-top:-4px;box-shadow:inset 0 1px 0 rgba(237,229,214,.2)}
+.unpaid.on{display:flex}
+.unpaid span:first-child{font-size:14px;line-height:20px;color:#AEB9B5}
+.unpaid b{font-size:15px;line-height:20px;font-weight:600;color:var(--gold-l);text-align:right}
+.money{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.money>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sum{font-size:28px;line-height:30px;color:var(--deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:600}
+.src i{width:8px;height:8px;border-radius:999px}
+.pay{flex:none;height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap;transition:transform .3s var(--E)}
+.pay:active{transform:scale(.97)}
+.pay-yes{background:#DDE8E4;color:var(--deep)}
+.pay-no{background:#F6E1DC;color:#8A2E22;box-shadow:inset 0 0 0 1px #E7BDB3}
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:var(--soft)}
+.seg button{height:44px;padding:0 6px;border-radius:10px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;color:var(--muted);transition:background-color .3s var(--E)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 1px 3px rgba(23,48,47,.14)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important;animation-duration:1ms!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="none" stroke="#EDE5D6" stroke-width="1.6"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="#EDE5D6" stroke-width="1.6" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="3.8" fill="#B9893F"/></svg>
+          <b>NOOR</b>
+        </div>
+        <span class="clock serif" id="clock" aria-label="Текущее время">--:--</span>
+      </div>
+      <div class="title">
+        <span class="kicker">ЖУРНАЛ ЗАСЕЛЕНИЙ</span>
+        <h1 class="serif" id="today"></h1>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="n serif" id="s-in">0</span><span class="l">заезд сегодня</span></div>
+        <div class="stat"><span class="n serif" id="s-out">0</span><span class="l">выезд сегодня</span></div>
+        <div class="stat"><span class="n serif" id="s-live">0</span><span class="l">сейчас живут</span></div>
+      </div>
+      <div class="unpaid" id="unpaid"><span>Ждём оплату</span><b id="unpaid-t"></b></div>
+    </div>
+  </header>
+
+  <div class="tabsbar">
+    <div class="tabs wrap" role="tablist" aria-label="Показать">
+      <button class="tab" role="tab" data-view="today">Сегодня<span class="c"></span></button>
+      <button class="tab" role="tab" data-view="live">Живут<span class="c"></span></button>
+      <button class="tab" role="tab" data-view="all">Все<span class="c"></span></button>
+    </div>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+  <p style="margin:0 auto 8px;padding:0 16px;max-width:592px;text-align:center;font-size:13px;line-height:18px;color:#5C6663">Демо-версия: примерные данные, изменения не сохраняются.</p>
+
+  <div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="undo">Отменить</button></div>
+
+  <div class="dock"><button type="button" class="cta" id="open" aria-haspopup="dialog"><i aria-hidden="true">+</i>Новый гость</button></div>
+
+  <div class="dim" id="dim" aria-hidden="true"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" aria-hidden="true">
+    <form id="form" novalidate>
+      <div class="grab" aria-hidden="true"></div>
+      <div class="shead">
+        <h2 class="serif" id="sheet-h">Новый гость</h2>
+        <button type="button" class="close" id="close" aria-label="Закрыть">×</button>
+      </div>
+      <label>Имя гостя
+        <input type="text" id="f-name" placeholder="Например, Алишер Рахимов" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+      </label>
+      <fieldset>
+        <legend>Заселение</legend>
+        <div class="pair">
+          <input type="date" id="f-inD" aria-label="Дата заселения">
+          <input type="time" id="f-inT" aria-label="Время заселения" value="14:00">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Выселение</legend>
+        <div class="pair">
+          <input type="date" id="f-outD" aria-label="Дата выселения">
+          <input type="time" id="f-outT" aria-label="Время выселения" value="12:00">
+        </div>
+      </fieldset>
+      <label>Сумма, сомони
+        <input type="text" id="f-amount" inputmode="decimal" placeholder="Например, 1200" autocomplete="off">
+      </label>
+      <fieldset>
+        <legend>Откуда бронь</legend>
+        <div class="seg" id="seg-src" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <button type="button" data-v="booking" aria-pressed="true">Booking</button>
+          <button type="button" data-v="instagram" aria-pressed="false">Instagram</button>
+          <button type="button" data-v="direct" aria-pressed="false">Напрямую</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Оплата</legend>
+        <div class="seg" id="seg-pay" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <button type="button" data-v="no" aria-pressed="true">Не оплачено</button>
+          <button type="button" data-v="yes" aria-pressed="false">Оплачено</button>
+        </div>
+      </fieldset>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="submit">Записать</button>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+  const KEY = 'noor-crm-v1';
+  const MON = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const WD = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isoDay = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+
+  const midnight = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const at = (d, h, m) => midnight() + d * 864e5 + (h * 60 + m) * 6e4;
+  let recs = [
+    { id: 1, name: 'Мария Ким', inAt: at(-1, 15, 0), outAt: at(0, 12, 0), inDone: at(-1, 15, 20), outDone: null, amount: 1200, src: 'booking', paid: true },
+    { id: 2, name: 'Алишер Рахимов', inAt: at(0, 14, 0), outAt: at(2, 12, 0), inDone: null, outDone: null, amount: 900, src: 'instagram', paid: false },
+    { id: 3, name: 'Анна и Дмитрий Орловы', inAt: at(0, 18, 30), outAt: at(3, 12, 0), inDone: null, outDone: null, amount: 1500, src: 'direct', paid: false },
+    { id: 4, name: 'Сайёра Каримова', inAt: at(-2, 13, 0), outAt: at(4, 12, 0), inDone: at(-2, 13, 10), outDone: null, amount: 2400, src: 'booking', paid: true },
+    { id: 5, name: 'Фарход Назаров', inAt: at(-4, 14, 0), outAt: at(-1, 12, 0), inDone: at(-4, 14, 5), outDone: at(-1, 11, 40), amount: 1050, src: 'instagram', paid: true }
+  ];
+  let view = 'today', confirmId = null, prev = null, toastTimer = 0;
+  const save = () => {};
+
+  const dayIdx = t => Math.round((new Date(t).setHours(0, 0, 0, 0) - midnight()) / 864e5);
+  const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  const day = t => { const i = dayIdx(t), d = new Date(t); return i === 0 ? 'сегодня' : i === 1 ? 'завтра' : i === -1 ? 'вчера' : d.getDate() + ' ' + MON[d.getMonth()]; };
+  const fact = t => dayIdx(t) === 0 ? 'в ' + hm(t) : day(t) + ', ' + hm(t);
+
+  const SRC = { booking: ['Booking', '#2F5D8A'], instagram: ['Instagram', '#B4533C'], direct: ['Напрямую', '#B9893F'] };
+  const money = n => (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('ru-RU').replace(/\u00a0|\u202f/g, ' ') + ' смн' : 'сумма не указана';
+  const plural = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'гость' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'гостя' : 'гостей'; };
+  const isLive = r => r.inDone && !r.outDone;
+  const isToday = r => (!r.outDone && (dayIdx(r.inAt) === 0 || dayIdx(r.outAt) <= 0)) || (r.inDone && dayIdx(r.inDone) === 0) || (r.outDone && dayIdx(r.outDone) === 0);
+  const VIEWS = { today: isToday, live: isLive, all: () => true };
+  const status = r => r.outDone ? ['Завершено', 'p-done'] : r.inDone ? (dayIdx(r.outAt) <= 0 ? ['Выезд сегодня', 'p-out'] : ['Проживает', 'p-live']) : (dayIdx(r.inAt) === 0 ? ['Заезд сегодня', 'p-in'] : ['Ожидается', 'p-wait']);
+
+  function render() {
+    const now = new Date();
+    $('clock').textContent = hm(now);
+    $('today').textContent = WD[now.getDay()] + ', ' + now.getDate() + ' ' + MON[now.getMonth()];
+    $('s-in').textContent = recs.filter(r => !r.inDone && dayIdx(r.inAt) === 0).length;
+    $('s-out').textContent = recs.filter(r => isLive(r) && dayIdx(r.outAt) <= 0).length;
+    $('s-live').textContent = recs.filter(isLive).length;
+    const un = recs.filter(r => !r.paid), unSum = un.reduce((a, r) => a + (r.amount || 0), 0);
+    $('unpaid').classList.toggle('on', un.length > 0);
+    $('unpaid-t').textContent = un.length + ' ' + plural(un.length) + (unSum ? ' · ' + money(unSum) : '');
+    document.querySelectorAll('.tab').forEach(b => { const k = b.dataset.view; b.setAttribute('aria-selected', k === view ? 'true' : 'false'); b.querySelector('.c').textContent = recs.filter(VIEWS[k]).length; });
+
+    const list = recs.filter(VIEWS[view]).sort((a, b) => (!!a.outDone - !!b.outDone) || (a.inDone ? a.outAt : a.inAt) - (b.inDone ? b.outAt : b.inAt));
+    if (!list.length) {
+      const t = view === 'today' ? 'На сегодня заездов и выездов нет' : view === 'live' ? 'Сейчас никто не живёт' : 'Записей пока нет';
+      $('list').innerHTML = `<div class="empty"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="none" stroke="#B9893F" stroke-width="1.6"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="#B9893F" stroke-width="1.6" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="3.8" fill="#B9893F"/></svg><p class="serif">${t}</p>${recs.length ? '' : '<span>Нажмите «Новый гость» внизу, чтобы добавить первую запись.</span>'}</div>`;
+      return;
+    }
+    $('list').innerHTML = list.map(r => {
+      const [st, cls] = status(r), canIn = !r.inDone, canOut = isLive(r), conf = confirmId === r.id;
+      const action = conf
+        ? `<div class="confirm"><button type="button" class="del" data-do="del" data-id="${r.id}">Удалить</button><button type="button" class="cancel" data-do="cancel">Отмена</button></div>`
+        : (canIn || canOut) ? `<button type="button" class="act ${canIn ? 'act-in' : 'act-out'}" data-do="${canIn ? 'in' : 'out'}" data-id="${r.id}">${canIn ? 'Заселить' : 'Выселить'}</button>` : '';
+      return `<article class="card">
+        <div class="head"><div class="who"><span class="name serif">${esc(r.name)}</span><span class="pill ${cls}">${st}</span></div>
+          <button type="button" class="x" data-do="ask" data-id="${r.id}" aria-label="Удалить запись: ${esc(r.name)}">×</button></div>
+        <div class="times">
+          <div class="t"><span class="k">ЗАСЕЛЕНИЕ</span><span class="h serif">${hm(r.inAt)}</span><span class="d">${day(r.inAt)}</span>${r.inDone ? `<span class="f">✓ отмечено ${fact(r.inDone)}</span>` : ''}</div>
+          <div class="t"><span class="k">ВЫСЕЛЕНИЕ</span><span class="h serif">${hm(r.outAt)}</span><span class="d">${day(r.outAt)}</span>${r.outDone ? `<span class="f">✓ отмечено ${fact(r.outDone)}</span>` : ''}</div>
+        </div>
+        <div class="money"><div><span class="sum serif">${money(r.amount)}</span><span class="src"><i style="background:${(SRC[r.src] || SRC.direct)[1]}" aria-hidden="true"></i>${(SRC[r.src] || SRC.direct)[0]}</span></div>
+          <button type="button" class="pay ${r.paid ? 'pay-yes' : 'pay-no'}" data-do="pay" data-id="${r.id}" aria-pressed="${r.paid}" aria-label="${r.paid ? 'Оплачено' : 'Не оплачено'}. Нажмите, чтобы изменить">${r.paid ? '✓ Оплачено' : 'Не оплачено'}</button></div>${action}</article>`;
+    }).join('');
+  }
+
+  function notify(text, before) {
+    clearTimeout(toastTimer); prev = before;
+    $('toast-t').textContent = text; $('toast').hidden = false;
+    $('undo').hidden = !before;
+    toastTimer = setTimeout(() => { $('toast').hidden = true; prev = null; }, 5000);
+  }
+  $('undo').addEventListener('click', () => { if (prev) { recs = prev; prev = null; save(); render(); } clearTimeout(toastTimer); $('toast').hidden = true; });
+
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('button[data-do]'); if (!b) return;
+    const id = +b.dataset.id, r = recs.find(x => x.id === id), act = b.dataset.do;
+    if (act === 'cancel') { confirmId = null; return render(); }
+    if (!r) return;
+    if (act === 'ask') { confirmId = confirmId === id ? null : id; return render(); }
+    const before = recs.map(x => ({ ...x }));
+    if (act === 'del') { recs = recs.filter(x => x.id !== id); confirmId = null; save(); render(); return notify('Запись удалена', before); }
+    if (act === 'pay') { r.paid = !r.paid; save(); render(); return notify(r.name + (r.paid ? ': оплачено ' + money(r.amount) : ': отмечено «не оплачено»'), before); }
+    const t = Date.now();
+    if (act === 'in') r.inDone = t; else if (act === 'out') r.outDone = t;
+    save(); render(); notify(r.name + (act === 'in' ? ': заселение в ' : ': выселение в ') + hm(t), before);
+  });
+
+  document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; view = b.dataset.view; confirmId = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  const app = $('app'), sheet = $('sheet');
+  function openSheet() {
+    $('err').textContent = '';
+    if (!$('f-inD').value) $('f-inD').value = isoDay(Date.now());
+    if (!$('f-outD').value) $('f-outD').value = isoDay(Date.now() + 864e5);
+    app.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+    setTimeout(() => $('f-name').focus(), 350);
+  }
+  function closeSheet() { app.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); $('open').focus({ preventScroll: true }); }
+  $('open').addEventListener('click', openSheet);
+  $('close').addEventListener('click', closeSheet);
+  $('dim').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.classList.contains('open')) closeSheet(); });
+  ['f-name', 'f-inD', 'f-inT', 'f-outD', 'f-outT'].forEach(id => $(id).addEventListener('input', () => { $('err').textContent = ''; }));
+
+  let fSrc = 'booking', fPaid = false;
+  const segSync = () => {
+    document.querySelectorAll('#seg-src button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === fSrc ? 'true' : 'false'));
+    document.querySelectorAll('#seg-pay button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'yes') === fPaid ? 'true' : 'false'));
+  };
+  $('seg-src').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fSrc = b.dataset.v; segSync(); } });
+  $('seg-pay').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fPaid = b.dataset.v === 'yes'; segSync(); } });
+  $('f-amount').addEventListener('input', () => { $('err').textContent = ''; });
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('f-name').value.trim(), inD = $('f-inD').value, inT = $('f-inT').value, outD = $('f-outD').value, outT = $('f-outT').value;
+    if (!name) return void ($('err').textContent = 'Впишите имя гостя.');
+    if (!inD || !inT || !outD || !outT) return void ($('err').textContent = 'Укажите дату и время заселения и выселения.');
+    const inAt = new Date(inD + 'T' + inT).getTime(), outAt = new Date(outD + 'T' + outT).getTime();
+    if (!(outAt > inAt)) return void ($('err').textContent = 'Выселение должно быть позже заселения.');
+    const raw = $('f-amount').value.replace(/\s/g, '').replace(',', '.'), amount = raw === '' ? null : Number(raw);
+    if (amount !== null && !(amount >= 0)) return void ($('err').textContent = 'Сумма должна быть числом, например 1200.');
+    const id = recs.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+    recs.push({ id, name, inAt, outAt, inDone: null, outDone: null, amount, src: fSrc, paid: fPaid });
+    save(); $('f-name').value = ''; $('f-amount').value = ''; fPaid = false; segSync(); closeSheet();
+    view = isToday(recs[recs.length - 1]) ? 'today' : 'all'; render();
+    notify('Запись добавлена: ' + name, null);
+  });
+
+  render();
+  setInterval(render, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+}
+</script>
+</body>
+</html>
